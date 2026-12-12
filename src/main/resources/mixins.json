@@ -1,0 +1,6 @@
+{
+    "client": [
+        "src/main/mixins/client/com.clientmod.ClientMod.mixin.json"
+    ],
+    "mods": []
+}

@@ -1,0 +1,7 @@
+{
+    "indexed": true,
+    "client": true,
+    "clientSideOnly": true,
+    "modId": "clientmod",
+    "version": "1.0.0"
+}

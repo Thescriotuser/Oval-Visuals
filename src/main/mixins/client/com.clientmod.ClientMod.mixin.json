@@ -1,0 +1,9 @@
+{
+    "client": [
+        {
+            "type": "initialize",
+            "target": "com.clientmod.ClientMod",
+            "methods": "onInitializeClient"
+        }
+    ]
+}
