@@ -1,0 +1,74 @@
+plugins {
+    id 'fabric-loom' version '1.6-SNAPSHOT'
+    id 'maven-publish'
+}
+
+repositories {
+    mavenCentral()
+    // Fabric Maven
+    maven { url = "https://maven.fabricmc.net/" }
+    // Maven for other dependencies if needed
+}
+
+def mod_version = "1.0.0"
+
+def minecraft_version = "1.21.1"
+
+def loader_version = "0.15.10"
+
+def yarn_mappings = "1.21.1+build.1"
+
+def fabric_api_version = "0.100.0+1.21.1"
+
+loom {
+    // Specify the Minecraft version to target
+    minecraft {
+        version = minecraft_version
+        accessWidenerPath = file("src/main/resources/clientmod.accesswidener")
+    }
+    // Enable mapping and decompile settings
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+}
+
+dependencies {
+    // Fabric API
+    modImplementation "net.fabricmc:fabric-api:${fabric_api_version}"
+    // Minecraft
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    // Loader
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    // Mod compileOnly
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+}
+
+processResources {
+    inputs.property "version", mod_version
+    filesMatching("fabric.mod.json") {
+        expand "version": mod_version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        // Add publishing repository if needed
+    }
+}
